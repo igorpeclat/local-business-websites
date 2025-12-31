@@ -1,4 +1,3 @@
-// Business data for the 3 top leads
 export interface Business {
   id: string;
   name: string;
@@ -9,7 +8,7 @@ export interface Business {
   rating: number;
   reviews: number;
   googleMaps: string;
-  type: 'florist' | 'clothing' | 'gym';
+  type: 'florist' | 'clothing' | 'gym' | 'hair_salon' | 'restaurant' | 'japanese_restaurant';
   hours: string[];
   services: { name: string; description: string; price?: string }[];
   features: string[];
@@ -19,101 +18,103 @@ export interface Business {
 
 export const businesses: Business[] = [
   {
-    id: 'amor-de-hibiscus',
-    name: 'Amor de Hibiscus',
-    tagline: 'Flores com Alma, Arranjos com Amor',
-    description: 'Somos uma florista artesanal em Moscavide, especializada em criar arranjos florais únicos que transmitem emoção. Cada bouquet é cuidadosamente preparado com flores frescas selecionadas, perfeito para todas as ocasiões especiais da sua vida.',
-    address: 'R. Francisco Marques Beato 18, 1885-061 Moscavide',
-    phone: '939 135 112',
-    rating: 5.0,
-    reviews: 31,
-    googleMaps: 'https://maps.google.com/?cid=11768693030451891158',
-    type: 'florist',
+    id: 'conceito-rita-pereira',
+    name: 'Conceito | Rita Pereira',
+    tagline: 'O Seu Cabelo, a Nossa Arte',
+    description: 'Com mais de 260 avaliações e uma classificação de 4.9 estrelas, o Conceito by Rita Pereira é o salão de referência em Loures. Especializamo-nos em cortes modernos, coloração de alta qualidade e tratamentos capilares personalizados. Cada cliente é único e merece um atendimento à sua medida.',
+    address: 'R. Joaquim Fernandes N°10A, 2670-365 Loures',
+    phone: '969 242 624',
+    rating: 4.9,
+    reviews: 262,
+    googleMaps: 'https://maps.google.com/?cid=10321039782637154975',
+    type: 'hair_salon',
     hours: [
-      'Segunda a Sexta: 9h00 - 19h00',
-      'Sábado: 9h00 - 14h00',
+      'Segunda: Fechado',
+      'Terça a Sexta: 9h00 - 19h00',
+      'Sábado: 9h00 - 17h00',
       'Domingo: Fechado'
     ],
     services: [
-      { name: 'Bouquets Personalizados', description: 'Arranjos únicos criados especialmente para si', price: 'Desde 25€' },
-      { name: 'Decoração de Eventos', description: 'Casamentos, batizados e festas empresariais', price: 'Sob consulta' },
-      { name: 'Plantas de Interior', description: 'Seleção de plantas para decorar a sua casa', price: 'Desde 15€' },
-      { name: 'Entrega ao Domicílio', description: 'Entregas em Moscavide e arredores', price: '5€' },
-      { name: 'Coroas e Arranjos Fúnebres', description: 'Com todo o respeito e carinho', price: 'Desde 40€' },
-      { name: 'Assinatura Floral', description: 'Flores frescas semanais para empresas', price: 'Desde 80€/mês' }
+      { name: 'Corte Feminino', description: 'Corte personalizado com lavagem e brushing', price: 'Desde 25€' },
+      { name: 'Corte Masculino', description: 'Corte clássico ou moderno com styling', price: 'Desde 15€' },
+      { name: 'Coloração', description: 'Coloração profissional com produtos premium', price: 'Desde 45€' },
+      { name: 'Madeixas & Balayage', description: 'Técnicas de iluminação naturais e sofisticadas', price: 'Desde 65€' },
+      { name: 'Tratamentos Capilares', description: 'Hidratação, reconstrução e queratina', price: 'Desde 35€' },
+      { name: 'Penteados', description: 'Penteados para eventos e ocasiões especiais', price: 'Desde 40€' }
     ],
-    features: ['Flores Frescas Diárias', 'Entrega Rápida', 'Arranjos Personalizados', '31 Avaliações 5 Estrelas'],
-    heroImage: 'https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=1200&q=80',
+    features: ['262 Avaliações 5 Estrelas', 'Produtos Premium', 'Equipa Experiente', 'Ambiente Acolhedor'],
+    heroImage: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=600&q=80',
-      'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=600&q=80',
-      'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=600&q=80',
-      'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600&q=80'
+      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80',
+      'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80',
+      'https://images.unsplash.com/photo-1633681122967-8e7c67c8c5e5?w=600&q=80',
+      'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=600&q=80'
     ]
   },
   {
-    id: 'prettyyou',
-    name: 'PrettYou',
-    tagline: 'Moda Única para Mulheres Únicas',
-    description: 'Localizada no coração do Parque das Nações, a PrettYou é a sua boutique de moda feminina com peças exclusivas e tendências atuais. Oferecemos um atendimento personalizado para encontrar o look perfeito para cada ocasião.',
-    address: 'Pátio das Pirogas, Alameda dos Oceanos 79a loja 1M, 1990-211 Lisboa',
-    phone: '938 263 030',
-    rating: 4.9,
-    reviews: 55,
-    googleMaps: 'https://maps.google.com/?cid=9265161570211221898',
-    type: 'clothing',
+    id: 'tasty-grill',
+    name: 'Tasty Grill',
+    tagline: 'Sabores Autênticos, Grelhados na Perfeição',
+    description: 'O Tasty Grill é o restaurante mais avaliado de Odivelas com mais de 760 reviews! Especializado em carnes grelhadas e pratos tradicionais portugueses, oferecemos uma experiência gastronómica única com ingredientes frescos e receitas de família. Ambiente familiar e atendimento de excelência.',
+    address: 'Av. Amália Rodrigues 19b, 2675-432 Odivelas',
+    phone: '939 965 092',
+    rating: 4.0,
+    reviews: 766,
+    googleMaps: 'https://maps.google.com/?cid=2488464272861034240',
+    type: 'restaurant',
     hours: [
-      'Segunda a Sábado: 10h00 - 20h00',
-      'Domingo: 14h00 - 19h00'
+      'Segunda: Fechado',
+      'Terça a Domingo: 12h00 - 15h00, 19h00 - 23h00'
     ],
     services: [
-      { name: 'Consultoria de Imagem', description: 'Ajudamos a encontrar o seu estilo pessoal', price: 'Gratuito' },
-      { name: 'Vestidos de Festa', description: 'Coleção exclusiva para ocasiões especiais', price: 'Desde 89€' },
-      { name: 'Casual Chic', description: 'Peças versáteis para o dia-a-dia', price: 'Desde 35€' },
-      { name: 'Acessórios', description: 'Bijuteria, malas e lenços selecionados', price: 'Desde 15€' },
-      { name: 'Tamanhos Especiais', description: 'Do XS ao XXL com estilo', price: 'Vários preços' },
-      { name: 'Novidades Semanais', description: 'Novas coleções todas as semanas', price: '' }
+      { name: 'Grelhados Misto', description: 'Seleção de carnes grelhadas na brasa', price: 'Desde 14€' },
+      { name: 'Picanha na Pedra', description: 'Picanha premium servida na pedra quente', price: '18€' },
+      { name: 'Pratos do Dia', description: 'Menu executivo com entrada, prato e bebida', price: '9.50€' },
+      { name: 'Francesinha', description: 'A nossa famosa francesinha com molho secreto', price: '12€' },
+      { name: 'Pratos de Peixe', description: 'Bacalhau, robalo e dourada frescos', price: 'Desde 13€' },
+      { name: 'Takeaway', description: 'Levantamento ou entrega na zona', price: 'Grátis >15€' }
     ],
-    features: ['Peças Exclusivas', 'Atendimento Personalizado', 'Parque das Nações', '55 Clientes Satisfeitas'],
-    heroImage: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80',
+    features: ['766+ Avaliações', 'Carnes Premium', 'Ambiente Familiar', 'Estacionamento Fácil'],
+    heroImage: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
-      'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=600&q=80',
-      'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=600&q=80',
-      'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=600&q=80'
+      'https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80',
+      'https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=600&q=80',
+      'https://images.unsplash.com/photo-1579366948929-444eb79881eb?w=600&q=80',
+      'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80'
     ]
   },
   {
-    id: 'ironmeka-fitness',
-    name: 'Ginásio Ironmeka Fitness Club',
-    tagline: 'Supera os Teus Limites',
-    description: 'O Ironmeka Fitness Club é o ginásio de referência em Odivelas para quem leva o treino a sério. Com equipamento de última geração, treinadores certificados e um ambiente motivador, ajudamos-te a alcançar os teus objetivos de fitness.',
-    address: 'R. Heróis de Chaimite 17, 2675-376 Odivelas',
-    phone: '21 165 1345',
-    rating: 4.8,
-    reviews: 90,
-    googleMaps: 'https://maps.google.com/?cid=1556897983944932346',
-    type: 'gym',
+    id: 'samurai-odivelas',
+    name: 'Samurai Odivelas',
+    tagline: 'Autêntica Culinária Japonesa',
+    description: 'O Samurai é a referência em comida japonesa em Odivelas. Com mais de 319 avaliações positivas, oferecemos sushi fresco, sashimi premium e pratos quentes tradicionais japoneses. Os nossos chefs especializados preparam cada prato com técnica e ingredientes de primeira qualidade.',
+    address: 'R. Alfredo da Costa 4, 2675-634 Odivelas',
+    phone: '922 228 833',
+    rating: 4.5,
+    reviews: 319,
+    googleMaps: 'https://maps.google.com/?cid=16164178337487516091',
+    type: 'japanese_restaurant',
     hours: [
-      'Segunda a Sexta: 7h00 - 22h00',
-      'Sábado: 9h00 - 18h00',
-      'Domingo: 9h00 - 14h00'
+      'Segunda: Fechado',
+      'Terça a Quinta: 12h00 - 15h00, 19h00 - 22h30',
+      'Sexta e Sábado: 12h00 - 15h00, 19h00 - 23h00',
+      'Domingo: 12h00 - 22h00'
     ],
     services: [
-      { name: 'Musculação', description: 'Área completa com equipamento Technogym', price: '' },
-      { name: 'Aulas de Grupo', description: 'Spinning, CrossFit, Zumba, Yoga e mais', price: 'Incluído' },
-      { name: 'Personal Training', description: 'Treino personalizado com PT certificado', price: 'Desde 30€/sessão' },
-      { name: 'Avaliação Física', description: 'Análise corporal e plano de treino', price: 'Gratuito' },
-      { name: 'Nutrição Desportiva', description: 'Consultas com nutricionista parceiro', price: '40€/consulta' },
-      { name: 'Balneários Premium', description: 'Duche, sauna e cacifos incluídos', price: 'Incluído' }
+      { name: 'Menu Degustação', description: '12 peças variadas de sushi e sashimi', price: '18€' },
+      { name: 'Sushi Combinado', description: 'Combinados de 20, 30 ou 40 peças', price: 'Desde 22€' },
+      { name: 'Sashimi Premium', description: 'Salmão, atum e peixe branco frescos', price: 'Desde 14€' },
+      { name: 'Ramen & Gyoza', description: 'Pratos quentes tradicionais japoneses', price: 'Desde 11€' },
+      { name: 'Temaki', description: 'Cones de sushi com recheios variados', price: 'Desde 6€' },
+      { name: 'All You Can Eat', description: 'Rodízio japonês completo (jantar)', price: '24€' }
     ],
-    features: ['Equipamento Technogym', 'Treinadores Certificados', '90+ Avaliações Positivas', 'Estacionamento Gratuito'],
-    heroImage: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80',
+    features: ['319+ Avaliações', 'Peixe Fresco Diário', 'Chefs Especializados', 'Ambiente Zen'],
+    heroImage: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=1200&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80',
-      'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80',
-      'https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=600&q=80',
-      'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=600&q=80'
+      'https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&q=80',
+      'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?w=600&q=80',
+      'https://images.unsplash.com/photo-1582450871972-ab5ca641643d?w=600&q=80',
+      'https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=600&q=80'
     ]
   }
 ];

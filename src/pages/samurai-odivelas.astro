@@ -1,0 +1,385 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getBusinessById } from '../data/businesses';
+
+const business = getBusinessById('samurai-odivelas');
+
+if (!business) {
+  throw new Error('Business not found');
+}
+
+const { name, tagline, description, address, phone, hours, services, features, heroImage, galleryImages, googleMaps, rating, reviews } = business;
+
+const cleanPhone = phone.replace(/\s/g, '');
+const whatsappLink = `https://wa.me/351${cleanPhone}`;
+
+// Custom categories for the menu section
+const menuCategories = [
+  { name: 'Sushi', icon: '🍣', desc: 'Peixe fresco e arroz avinagrado' },
+  { name: 'Sashimi', icon: '🐟', desc: 'Cortes nobres de peixe cru' },
+  { name: 'Ramen', icon: '🍜', desc: 'Caldo rico e massa fresca' },
+  { name: 'Temaki', icon: '🍙', desc: 'Cones manuais crocantes' },
+  { name: 'Gyoza', icon: '🥟', desc: 'Pasteis japoneses grelhados' },
+  { name: 'Rodízio', icon: '🍱', desc: 'Experiência ilimitada' },
+];
+---
+
+<Layout title={`${name} - Arte Japonesa`} description={description} businessType="japanese_restaurant">
+  <!-- Custom Fonts & Styles -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Inter:wght@300;400;500&display=swap');
+
+    :root {
+      --color-ink: #1A1A1A;
+      --color-paper: #FAFAFA;
+      --color-crimson: #C41E3A;
+      --font-serif: 'Noto Serif JP', serif;
+      --font-sans: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+    }
+
+    .font-serif { font-family: var(--font-serif); }
+    .font-sans { font-family: var(--font-sans); }
+    .text-crimson { color: var(--color-crimson); }
+    .bg-crimson { background-color: var(--color-crimson); }
+
+    .vertical-mode {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 0.5em;
+    }
+
+    /* Hide Scrollbar */
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Hover Effects */
+    .hover-underline-animation {
+      display: inline-block;
+      position: relative;
+    }
+
+    .hover-underline-animation::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      transform: scaleX(0);
+      height: 1px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--color-crimson);
+      transform-origin: bottom right;
+      transition: transform 0.25s ease-out;
+    }
+
+    .hover-underline-animation:hover::after {
+      transform: scaleX(1);
+      transform-origin: bottom left;
+    }
+  </style>
+
+  <div class="min-h-screen overflow-x-hidden selection:bg-black selection:text-white">
+    
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-6 flex justify-between items-center mix-blend-difference text-white">
+      <a href="#" class="font-serif text-2xl tracking-[0.2em] font-bold uppercase">Samurai</a>
+      
+      <div class="hidden md:flex gap-8 text-sm tracking-widest uppercase">
+        <a href="#menu" class="hover:text-red-500 transition-colors">Menu</a>
+        <a href="#about" class="hover:text-red-500 transition-colors">Sobre</a>
+        <a href="#location" class="hover:text-red-500 transition-colors">Localização</a>
+      </div>
+
+      <a href="#reservar" class="border border-white px-6 py-2 text-xs uppercase tracking-[0.2em] hover:bg-white hover:text-black transition-colors duration-300">
+        Reservar
+      </a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+      <!-- Background Image -->
+      <div class="absolute inset-0 z-0">
+        <img 
+          src={heroImage} 
+          alt="Samurai Sushi" 
+          class="w-full h-full object-cover brightness-[0.6]"
+        />
+      </div>
+
+      <!-- Content -->
+      <div class="relative z-10 text-center text-white px-4 max-w-5xl">
+        <div class="mb-4 flex justify-center items-center gap-3">
+          <div class="h-[1px] w-12 bg-white/50"></div>
+          <span class="text-xs uppercase tracking-[0.4em] text-white/80">Odivelas</span>
+          <div class="h-[1px] w-12 bg-white/50"></div>
+        </div>
+
+        <h1 class="text-6xl md:text-8xl lg:text-9xl mb-6 font-thin tracking-tighter leading-none">
+          SAMURAI
+        </h1>
+        
+        <p class="text-lg md:text-xl font-light tracking-wide text-gray-200 mb-12 italic font-serif">
+          "{tagline}"
+        </p>
+
+        <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+          <a href="#reservar" class="bg-white text-black px-10 py-4 text-sm uppercase tracking-[0.2em] hover:bg-red-600 hover:text-white transition-colors duration-300 w-full md:w-auto">
+            Reservar Mesa
+          </a>
+          <a href="#menu" class="border border-white text-white px-10 py-4 text-sm uppercase tracking-[0.2em] hover:bg-white hover:text-black transition-colors duration-300 w-full md:w-auto">
+            Ver Menu
+          </a>
+        </div>
+      </div>
+
+      <!-- Kanji Watermark -->
+      <div class="absolute bottom-10 right-10 z-10 opacity-20 pointer-events-none">
+        <span class="font-serif text-9xl text-white">侍</span>
+      </div>
+    </header>
+
+    <!-- RATING STRIP -->
+    <div class="bg-black text-white py-12 border-b border-gray-900">
+      <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-4">
+          <span class="text-red-600 text-2xl">★★★★½</span>
+          <span class="font-serif text-xl">{rating} Excelente</span>
+          <span class="text-gray-500 text-sm border-l border-gray-800 pl-4">{reviews} Avaliações verificadas</span>
+        </div>
+        <div class="text-gray-400 text-sm uppercase tracking-widest hidden md:block">
+          Aberto hoje até às 23:00
+        </div>
+      </div>
+    </div>
+
+    <!-- OMAKASE / FEATURED SECTION -->
+    <section id="about" class="py-32 bg-[#FAFAFA]">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col lg:flex-row gap-20 items-center">
+          <!-- Text -->
+          <div class="lg:w-1/2">
+            <span class="text-red-600 text-xs font-bold tracking-[0.3em] uppercase mb-4 block">A Nossa Filosofia</span>
+            <h2 class="text-4xl md:text-6xl mb-8 leading-tight text-black">
+              Pureza, Técnica e <br/>
+              <span class="italic text-gray-400">Tradição.</span>
+            </h2>
+            <p class="text-gray-600 leading-loose mb-8 font-light text-lg">
+              {description} O nosso compromisso é com a autenticidade. Cada corte de sashimi, cada grão de arroz, é preparado respeitando as técnicas seculares da culinária japonesa.
+            </p>
+            
+            <div class="grid grid-cols-2 gap-8 mt-12 border-t border-gray-200 pt-12">
+              <div>
+                <h3 class="text-xl font-serif mb-2">Peixe Fresco</h3>
+                <p class="text-sm text-gray-500">Entregas diárias dos melhores mercados.</p>
+              </div>
+              <div>
+                <h3 class="text-xl font-serif mb-2">Arte do Chef</h3>
+                <p class="text-sm text-gray-500">Mestres sushimen com anos de experiência.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image Composition -->
+          <div class="lg:w-1/2 relative">
+            <div class="w-full h-[600px] relative z-10">
+              <img src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?w=800&q=80" alt="Sushi Chef" class="w-full h-full object-cover shadow-2xl" />
+            </div>
+            <!-- Red accent square -->
+            <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-red-600 z-0"></div>
+            <!-- Kanji -->
+            <div class="absolute -top-10 -right-10 text-9xl font-serif opacity-5 text-black z-0 pointer-events-none">職人</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU SCROLL -->
+    <section id="menu" class="py-32 bg-[#111] text-white overflow-hidden">
+      <div class="container mx-auto px-6 mb-16 flex justify-between items-end">
+        <div>
+          <span class="text-red-600 text-xs font-bold tracking-[0.3em] uppercase mb-2 block">O Menu</span>
+          <h2 class="text-4xl md:text-5xl font-serif">Sabores do Japão</h2>
+        </div>
+        <div class="hidden md:flex gap-2">
+          <button class="w-12 h-12 border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-colors">←</button>
+          <button class="w-12 h-12 border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-colors">→</button>
+        </div>
+      </div>
+
+      <div class="pl-6 md:pl-[max(1.5rem,calc((100vw-1280px)/2))] overflow-x-auto hide-scrollbar flex gap-6 pb-12">
+        {menuCategories.map((item) => (
+          <div class="min-w-[300px] h-[400px] bg-[#1A1A1A] border border-white/10 p-8 flex flex-col justify-between group hover:border-red-600 transition-colors duration-500 relative">
+            <div>
+              <span class="text-5xl mb-6 block opacity-80">{item.icon}</span>
+              <h3 class="text-2xl font-serif mb-2">{item.name}</h3>
+              <p class="text-gray-500 text-sm leading-relaxed">{item.desc}</p>
+            </div>
+            
+            <div class="flex items-center justify-between mt-8 pt-8 border-t border-white/5">
+              <span class="text-xs uppercase tracking-widest text-gray-400 group-hover:text-white transition-colors">Ver Opções</span>
+              <span class="text-red-600 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+            </div>
+            
+            <div class="absolute bottom-0 left-0 w-full h-[2px] bg-red-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- ALL YOU CAN EAT BANNER -->
+    <section class="py-0 relative">
+      <div class="flex flex-col md:flex-row h-auto md:h-[600px]">
+        
+        <!-- Image Side -->
+        <div class="w-full md:w-1/2 h-[400px] md:h-full relative overflow-hidden group">
+          <img 
+            src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=1200&q=80" 
+            alt="All You Can Eat Sushi" 
+            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
+          />
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
+        </div>
+
+        <!-- Content Side -->
+        <div class="w-full md:w-1/2 bg-red-700 text-white p-12 md:p-24 flex flex-col justify-center relative overflow-hidden">
+          <!-- Background Pattern -->
+          <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 20px 20px;"></div>
+          
+          <div class="relative z-10">
+            <span class="inline-block border border-white/30 px-4 py-1 text-xs uppercase tracking-widest mb-6">Destaque</span>
+            <h2 class="text-5xl md:text-7xl font-serif mb-6 leading-none">
+              All You <br/> Can Eat
+            </h2>
+            <p class="text-white/80 text-lg mb-10 max-w-md font-light leading-relaxed">
+              A experiência completa de rodízio. Coma sem limites, saboreie sem pressa. Disponível todos os dias ao jantar.
+            </p>
+            
+            <div class="flex items-baseline gap-4 mb-10">
+              <span class="text-6xl font-serif">24€</span>
+              <span class="text-sm uppercase tracking-widest text-white/70">/ Pessoa</span>
+            </div>
+
+            <a href="#reservar" class="inline-block bg-white text-red-700 px-10 py-4 text-sm uppercase tracking-[0.2em] font-bold hover:bg-black hover:text-white transition-colors duration-300">
+              Reservar Agora
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- GALLERY GRID -->
+    <section class="py-32 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <span class="text-red-600 text-xs font-bold tracking-[0.3em] uppercase mb-4 block">Galeria</span>
+          <h2 class="text-4xl font-serif text-black">A Nossa Arte</h2>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 h-[800px] md:h-[600px]">
+          <div class="col-span-2 row-span-2 relative group overflow-hidden">
+            <img src={galleryImages[0]} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Sushi" />
+            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
+          </div>
+          <div class="relative group overflow-hidden">
+            <img src={galleryImages[1]} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Sushi" />
+          </div>
+          <div class="relative group overflow-hidden">
+            <img src={galleryImages[2]} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Sushi" />
+          </div>
+          <div class="col-span-2 relative group overflow-hidden">
+            <img src={galleryImages[3]} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Sushi" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <section id="reservar" class="bg-[#050505] text-white pt-32 pb-12 border-t border-white/5">
+      <div class="container mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-20 mb-24">
+          
+          <!-- Contact Info -->
+          <div>
+            <h2 class="text-5xl font-serif mb-12">Contactos</h2>
+            
+            <div class="space-y-12">
+              <div>
+                <span class="text-xs text-gray-500 uppercase tracking-widest block mb-4">Morada</span>
+                <p class="text-2xl font-serif leading-relaxed text-gray-200">{address}</p>
+                <a href={googleMaps} target="_blank" class="inline-block mt-4 text-red-600 text-sm uppercase tracking-widest hover:text-white transition-colors hover-underline-animation">
+                  Ver no Google Maps
+                </a>
+              </div>
+
+              <div>
+                <span class="text-xs text-gray-500 uppercase tracking-widest block mb-4">Horário</span>
+                <ul class="space-y-2 text-gray-300 font-light">
+                  {hours.map(hour => <li>{hour}</li>)}
+                </ul>
+              </div>
+
+              <div>
+                <span class="text-xs text-gray-500 uppercase tracking-widest block mb-4">Telefone</span>
+                <a href={`tel:${cleanPhone}`} class="text-3xl font-serif hover:text-red-600 transition-colors">{phone}</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-col justify-center gap-6">
+            <div class="bg-[#111] p-12 border border-white/10">
+              <h3 class="text-2xl font-serif mb-6">Reservar Mesa</h3>
+              <p class="text-gray-400 mb-10 font-light leading-relaxed">
+                Garanta o seu lugar no Samurai Odivelas. Aceitamos reservas para almoço e jantar. Para grupos grandes, por favor contacte com antecedência.
+              </p>
+              
+              <div class="flex flex-col gap-4">
+                <a 
+                  href={whatsappLink}
+                  target="_blank"
+                  class="w-full bg-white text-black py-5 px-8 flex items-center justify-center gap-3 hover:bg-red-600 hover:text-white transition-colors text-sm uppercase tracking-[0.1em] font-medium"
+                >
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.654-.696c1.005.572 1.973.97 3.037.971 3.181 0 5.767-2.587 5.767-5.766.001-3.182-2.585-5.768-5.766-5.768zm9 5.767c0 4.962-4.038 9-9 9C10.297 20.936 8.52 20.122 7 18.9l-5 1.155 1.348-4.776C2.396 13.918 1.838 12.352 1.838 10.748 1.838 5.786 5.876 1.748 10.838 1.748s9 4.038 9 9z"/></svg>
+                  Reservar por WhatsApp
+                </a>
+                
+                <a 
+                  href={`tel:${cleanPhone}`}
+                  class="w-full border border-white/20 text-white py-5 px-8 flex items-center justify-center gap-3 hover:bg-white hover:text-black transition-colors text-sm uppercase tracking-[0.1em] font-medium"
+                >
+                  Ligar Agora
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p class="text-xs text-gray-600 uppercase tracking-[0.2em]">
+            &copy; {new Date().getFullYear()} Samurai Odivelas. Todos os direitos reservados.
+          </p>
+          <div class="flex gap-8">
+            <a href="#" class="text-gray-600 hover:text-white transition-colors text-sm">Instagram</a>
+            <a href="#" class="text-gray-600 hover:text-white transition-colors text-sm">Facebook</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</Layout>

@@ -4,7 +4,7 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
-  businessType?: 'florist' | 'clothing' | 'gym';
+  businessType?: 'florist' | 'clothing' | 'gym' | 'hair_salon' | 'restaurant' | 'japanese_restaurant';
 }
 
 const { title, description = '', businessType = 'florist' } = Astro.props;
@@ -13,6 +13,9 @@ const themeColors = {
   florist: { primary: 'rose', accent: 'pink' },
   clothing: { primary: 'violet', accent: 'purple' },
   gym: { primary: 'orange', accent: 'amber' },
+  hair_salon: { primary: 'amber', accent: 'yellow' },
+  restaurant: { primary: 'red', accent: 'orange' },
+  japanese_restaurant: { primary: 'slate', accent: 'red' },
 };
 
 const theme = themeColors[businessType];
